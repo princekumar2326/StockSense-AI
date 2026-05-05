@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSense AI - Viva Guide</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #222; max-width: 850px; margin: 0 auto; padding: 20px; background: #f0f4f8; }
+        .container { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #1e3a8a; border-bottom: 3px solid #3b82f6; padding-bottom: 15px; margin-bottom: 5px; font-size: 2.5em; }
+        .subtitle { text-align: center; font-size: 1.2em; color: #64748b; margin-bottom: 40px; }
+        h2 { color: #1e40af; margin-top: 40px; border-left: 5px solid #3b82f6; padding-left: 15px; }
+        .qa-box { background: #f8fafc; padding: 20px; border: 1px solid #e2e8f0; margin-bottom: 25px; border-radius: 8px; transition: transform 0.2s; }
+        .qa-box:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .question { font-weight: 700; font-size: 1.3em; color: #0f172a; margin-bottom: 12px; }
+        .answer { font-size: 1.15em; color: #334155; }
+        .answer ul { margin-top: 10px; margin-bottom: 0; }
+        .answer li { margin-bottom: 8px; }
+        .tip { background: #fffbeb; border: 2px dashed #fbbf24; padding: 15px; border-radius: 8px; margin-top: 40px; font-size: 1.1em; color: #92400e; }
+        
+        /* Print styling for perfect PDF download */
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; padding: 0; }
+            .qa-box { page-break-inside: avoid; border: 1px solid #ccc; background: #fff; }
+            h2 { page-break-after: avoid; }
+            .tip { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>StockSense AI - Viva Preparation Guide</h1>
+        <div class="subtitle">Easiest Language Version (English + Hinglish) for PDF Print</div>
+
+        <h2>1. Basic Project Questions</h2>
+        
+        <div class="qa-box">
+            <div class="question">Q1: What is StockSense AI? (Aapka project kya hai?)</div>
+            <div class="answer">
+                <strong>Answer:</strong> StockSense AI is a smart web platform. It shows live stock prices and uses Artificial Intelligence to read financial news. It gives a "Sentiment Score" (Positive or Negative) so normal people can easily know the market mood.
+            </div>
+        </div>
+
+        <div class="qa-box">
+            <div class="question">Q2: Why did you make this project? (Problem kya solve kar raha hai?)</div>
+            <div class="answer">
+                <strong>Answer:</strong> Every day thousands of news articles come out. A normal person cannot read all of them, and because of this, they do "emotional trading" and lose money. My project solves this by automatically reading the news for them and giving a simple Positive/Negative result.
+            </div>
+        </div>
+
+        <h2>2. Technical Questions (Tech Stack)</h2>
+
+        <div class="qa-box">
+            <div class="question">Q3: What Technologies and Versions did you use? (Tech Stack aur Versions kya hain?)</div>
+            <div class="answer">
+                <strong>Answer:</strong> I used modern web technologies with the latest stable versions:
+                <ul>
+                    <li><strong>Frontend:</strong> React.js (v18.2.0), Vite (v5.2.0) for fast building, and Tailwind CSS (v3.4.3) for UI.</li>
+                    <li><strong>Backend:</strong> Node.js with Express.js (v4.19.2) to handle data securely.</li>
+                    <li><strong>Libraries:</strong> Recharts (v2.12.3) for live graphs, Axios (v1.6.8) for APIs, and Framer Motion (v11) for animations.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="qa-box">
+            <div class="question">Q4: Which APIs are you using? (Data kahan se aa raha hai?)</div>
+            <div class="answer">
+                <strong>Answer:</strong> I do not have my own stock data, so I fetch it live from internet servers.
+                <ul>
+                    <li><strong>Live Prices & Charts:</strong> Yahoo Finance API & Finnhub API.</li>
+                    <li><strong>Latest News:</strong> NewsAPI.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>3. Logical & AI Questions</h2>
+
+        <div class="qa-box">
+            <div class="question">Q5: Did you use ChatGPT or an external API for the AI? How does your "Live AI Sentiment Engine" work?</div>
+            <div class="answer">
+                <strong>Answer:</strong> No, I did not use ChatGPT or any external AI library! I built my own <strong>Custom Live NLP Engine</strong> inside Node.js. 
+                <br><br>
+                When my backend gets live news, it passes the text through my custom <strong>"Weighted Keyword & Negation Tracker"</strong>. 
+                <ul>
+                    <li>It assigns math scores to words (e.g., "Surge" = +3.5, "Crash" = -4.0).</li>
+                    <li>It understands logic! If the news says <em>"Not a loss"</em>, my engine knows it is Positive, not Negative.</li>
+                    <li>Finally, it calculates the overall Confidence Percentage and Market Mood instantly.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="qa-box">
+            <div class="question">Q6: What is the "Fallback Mechanism" in your project?</div>
+            <div class="answer">
+                <strong>Answer:</strong> Free APIs sometimes stop working or reach their limit. To fix this, I made a Fallback System. If my first API (Finnhub) fails, my code automatically switches to the second API (Yahoo Finance). This ensures my website never crashes.
+            </div>
+        </div>
+
+        <h2>4. Challenges Faced</h2>
+
+        <div class="qa-box">
+            <div class="question">Q7: What is CORS and how did you solve it?</div>
+            <div class="answer">
+                <strong>Answer:</strong> CORS is a security error. When my Frontend (React) tried to get data from my Backend (Node) on different live servers, the browser blocked it. I fixed it by installing the `cors` package in Node.js and allowing my frontend URL.
+            </div>
+        </div>
+
+        <div class="qa-box">
+            <div class="question">Q8: How did you ensure the website is fast?</div>
+            <div class="answer">
+                <strong>Answer:</strong> I used `async / await` (Asynchronous programming). The stock prices and the news are fetched at the exact same time (parallelly) in the background. Because of this, the website loads very fast without freezing.
+            </div>
+        </div>
+
+        <div class="tip">
+            <strong>🔥 Pro Tip for Viva:</strong><br><br>
+            If the examiner asks something you haven't built (like <em>"Where is the database?"</em>), answer confidently:<br>
+            <em>"Sir/Ma'am, because this is a live data application, everything is fetched in real-time from APIs so I didn't need a database for now. But adding a Database for User Login and Watchlist is my Future Scope!"</em>
+        </div>
+
+    </div>
+</body>
+</html>

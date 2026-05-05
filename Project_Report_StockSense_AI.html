@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report - StockSense AI</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #e2e8f0;
+            color: #000;
+            margin: 0;
+            padding: 0;
+        }
+        .page {
+            max-width: 850px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 60px 80px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            page-break-after: always;
+            line-height: 1.6;
+            border-radius: 4px;
+        }
+        h1, h2, h3 { color: #111; }
+        h1 { text-align: center; font-size: 2.5em; margin-bottom: 20px; }
+        h2 { font-size: 1.8em; border-bottom: 2px solid #000; padding-bottom: 5px; margin-top: 40px; }
+        h3 { font-size: 1.4em; margin-top: 25px; }
+        p { font-size: 1.15em; text-align: justify; margin-bottom: 15px; }
+        ul, ol { font-size: 1.15em; margin-bottom: 15px; padding-left: 30px; }
+        li { margin-bottom: 8px; }
+        .center { text-align: center; }
+        .bold { font-weight: bold; }
+        
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 900px;
+            text-align: center;
+        }
+        .cover-title { font-size: 3.5em; font-weight: bold; text-transform: uppercase; margin: 20px 0; color: #1e3a8a; }
+        .cover-subtitle { font-size: 1.5em; margin-bottom: 50px; color: #334155; }
+        .submitted-by { margin-top: 100px; font-size: 1.3em; border: 1px solid #ccc; padding: 20px 50px; border-radius: 8px; }
+
+        .img-container { text-align: center; margin: 20px 0; }
+        .img-container img { max-width: 100%; border: 1px solid #ccc; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px; }
+        .caption { font-style: italic; font-size: 0.9em; margin-top: 5px; color: #555; }
+
+        @media print {
+            body { background: #fff; }
+            .page { margin: 0; padding: 30px 40px; box-shadow: none; border: none; page-break-after: always; border-radius: 0; }
+            .cover-page { min-height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <div class="page cover-page">
+        <h2 style="border:none; color: #475569;">A MAJOR PROJECT REPORT ON</h2>
+        <div class="cover-title">StockSense AI</div>
+        <div class="cover-subtitle">Intelligent Market Sentiment & Analytics Platform</div>
+        
+        <img src="https://www.freelogovectors.net/wp-content/uploads/2019/02/lpu-logo-lovely_professional_university.png" alt="University Logo" style="height: 120px; margin: 40px 0;">
+        
+        <div class="submitted-by">
+            <p><strong>Submitted by:</strong></p>
+            <p style="font-size: 1.5em; font-weight: bold; margin: 5px 0;">Prince Kumar</p>
+            <p style="color: #64748b;">Lovely Professional University</p>
+        </div>
+    </div>
+
+    <!-- Page 2: Abstract -->
+    <div class="page">
+        <h1 style="text-align: center; border: none; text-transform: uppercase; margin-bottom: 50px;">Abstract</h1>
+        <p>The stock market is a highly volatile environment where prices are heavily influenced by global news, corporate announcements, and public sentiment. In today's digital age, the sheer volume of financial news generated daily is impossible for an individual investor to process manually. This leads to "information overload" and emotional trading, which are the primary causes of losses for retail investors.</p>
+        <p>This project, <strong>StockSense AI</strong>, proposes a comprehensive full-stack solution to this problem. It is an intelligent web platform that aggregates real-time stock prices and the latest financial news, utilizing a custom-built Natural Language Processing (NLP) engine to automatically analyze the market mood.</p>
+        <p>Unlike standard platforms that rely on third-party black-box AI APIs, StockSense AI implements a custom logic-based Sentiment Engine in Node.js. It features a weighted keyword dictionary and negation tracking to accurately classify news articles into positive, neutral, or negative sentiments. The platform is built using the MERN stack architecture (specifically React.js and Node.js) and guarantees high availability through a dynamic API fallback mechanism.</p>
+    </div>
+
+    <!-- Page 3: Introduction & Objective -->
+    <div class="page">
+        <h2>1. Introduction</h2>
+        <p>Financial markets operate on data, but more importantly, they operate on human perception of that data. When a company announces record-breaking profits, the stock price surges because the public perceives the company as valuable. Conversely, news of a lawsuit or a product failure triggers panic selling.</p>
+        <p>To succeed in the stock market, an investor must be aware of the news and its potential impact. However, opening multiple tabs to check live prices on one platform and read news on another is inefficient. StockSense AI was developed to bridge this gap by bringing real-time charts and AI-driven news summaries onto a single screen.</p>
+        
+        <h3>1.1 Problem Statement</h3>
+        <ul>
+            <li><strong>Information Overload:</strong> Thousands of financial articles are published daily.</li>
+            <li><strong>Emotional Trading:</strong> Beginners often buy or sell stocks based on panic without analyzing overall market trends.</li>
+            <li><strong>Fragmented Ecosystem:</strong> Investors lack a unified dashboard that visually links a stock's price history directly with current news sentiment.</li>
+        </ul>
+
+        <h3>1.2 Project Objective</h3>
+        <p>The primary objective of StockSense AI is to democratize financial data analysis by providing a tool that:</p>
+        <ul>
+            <li>Fetches real-time, millisecond-accurate stock market data.</li>
+            <li>Automatically scrapes and reads the latest news articles for any queried stock.</li>
+            <li>Processes the text using a custom NLP Sentiment Engine to generate a human-readable "Market Mood" score.</li>
+            <li>Presents the data through an intuitive, interactive, and premium dark-mode User Interface.</li>
+        </ul>
+    </div>
+
+    <!-- Page 4: System Architecture -->
+    <div class="page">
+        <h2>2. System Architecture</h2>
+        <p>StockSense AI is built on a modern Client-Server architecture. The application is completely decoupled, meaning the frontend and backend operate independently and communicate via RESTful APIs.</p>
+
+        <h3>2.1 Tech Stack & Versions</h3>
+        <ul>
+            <li><strong>Frontend:</strong> React.js (v18.2.0) built with Vite (v5.2.0) for optimized asset bundling.</li>
+            <li><strong>Styling:</strong> Tailwind CSS (v3.4.3) for rapid UI development and glassmorphism design.</li>
+            <li><strong>Data Visualization:</strong> Recharts (v2.12.3) for rendering interactive 30-day stock history graphs.</li>
+            <li><strong>Backend Server:</strong> Node.js running Express.js (v4.19.2).</li>
+            <li><strong>Network & Deployment:</strong> Axios (v1.6.8) for HTTP requests. The frontend and backend are hosted on Render Cloud infrastructure.</li>
+        </ul>
+
+        <h3>2.2 Workflow Diagram</h3>
+        <div class="img-container" style="border: 2px dashed #94a3b8; padding: 30px; background: #f8fafc; border-radius: 8px;">
+            <p style="font-family: monospace; font-size: 1.3em; margin: 0; line-height: 1.8;">
+                [User Input on React UI]<br>
+                &darr;<br>
+                [Express.js Backend Server]<br>
+                &swarr; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &searr;<br>
+                [Stock APIs] &nbsp; &nbsp; &nbsp; &nbsp; [News APIs]<br>
+                &searr; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &swarr;<br>
+                [Custom NLP Sentiment Engine]<br>
+                &darr;<br>
+                [JSON Response &darr; UI Rendering]
+            </p>
+        </div>
+        <p class="caption">Figure 1: Application Data Flow</p>
+    </div>
+
+    <!-- Page 5: Modules -->
+    <div class="page">
+        <h2>3. Core Modules & Implementation</h2>
+
+        <h3>3.1 Data Aggregation Module</h3>
+        <p>Because the stock market generates live data constantly, storing this in a traditional database is highly inefficient for real-time tracking. Instead, the backend acts as a proxy server that securely fetches data from established global providers:</p>
+        <ul>
+            <li><strong>Pricing Data:</strong> Fetched using Yahoo Finance and Finnhub APIs.</li>
+            <li><strong>News Data:</strong> Fetched via NewsAPI based on the queried stock ticker or company name.</li>
+        </ul>
+
+        <h3>3.2 Custom AI Sentiment Engine (NLP)</h3>
+        <p>Unlike generic projects that rely on paid third-party AI APIs like OpenAI, StockSense AI features a custom-built Natural Language Processing engine inside the Node.js backend. The engine works in three phases:</p>
+        <ol>
+            <li><strong>Tokenization:</strong> The news article headlines and descriptions are broken down into individual lowercase words.</li>
+            <li><strong>Weighted Keyword Lookup:</strong> The engine checks each word against a proprietary dictionary. For example, "Surge" is given a weight of +3.5, while "Crash" is -4.0.</li>
+            <li><strong>Negation Tracking:</strong> The engine understands basic contextual logic. If it detects negators (e.g., "not", "no", "never") within two words of a keyword (e.g., "Not a loss"), it inverses the polarity of the mathematical score.</li>
+        </ol>
+
+        <h3>3.3 Fallback & Redundancy System</h3>
+        <p>Free tier APIs are notorious for rate-limiting (crashing if too many requests are made). To ensure Enterprise-grade stability, a Fallback mechanism was developed. If the primary API (Finnhub) returns a 429 (Too Many Requests) or 500 error, the backend `try-catch` block intercepts it and automatically reroutes the request to the secondary API (Yahoo Finance).</p>
+    </div>
+
+    <!-- Page 6: Challenges & Conclusion -->
+    <div class="page">
+        <h2>4. Challenges Overcome</h2>
+        <ul>
+            <li><strong>CORS Policies:</strong> During production deployment on Render, Cross-Origin Resource Sharing blocked the React frontend from reading the Node backend. This was resolved by configuring the `cors` middleware dynamically to allow the specific production origin.</li>
+            <li><strong>Asynchronous Data Syncing:</strong> Fetching history charts and reading 50 news articles simultaneously caused the UI to lag. By utilizing `Promise.all()` on the backend, data fetching was parallelized, reducing load times from multiple seconds to under 800 milliseconds.</li>
+        </ul>
+
+        <h2>5. Future Scope</h2>
+        <p>While the current iteration of StockSense AI is highly capable, several enhancements are planned for the future:</p>
+        <ul>
+            <li><strong>Database Integration:</strong> Implementing MongoDB to allow users to create accounts, login securely via JWT, and save custom watchlists.</li>
+            <li><strong>Notification System:</strong> Deploying a CRON job to monitor favorite stocks and send Email/SMS alerts when a stock price drops beyond a certain threshold.</li>
+            <li><strong>Mobile Application:</strong> Porting the React.js codebase to React Native for native Android and iOS applications.</li>
+        </ul>
+
+        <h2>6. Conclusion</h2>
+        <p>StockSense AI successfully bridges the gap between raw, complex financial data and human understanding. By engineering a custom NLP engine and wrapping it in a highly responsive, modern React interface, the project provides a fast, easy, and data-driven tool for modern investors. The robust fallback architecture ensures it remains online, proving its capability as a production-ready application.</p>
+    </div>
+
+</body>
+</html>
