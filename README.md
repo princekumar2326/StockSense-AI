@@ -2,7 +2,6 @@
 
 An AI-powered stock analysis web application that provides real-time insights, trading signals, and technical indicators to help users make smarter investment decisions.
 
-🔗 Live Demo: https://stocksense-ai-r24w.onrender.com/
 
 ---
 
